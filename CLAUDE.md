@@ -58,7 +58,7 @@ Within a session activity, use what the course has introduced by that session, s
 | 14 | Monte Carlo error propagation with `numpy.random` |
 | 15 | `sklearn.decomposition.PCA`, `sklearn.preprocessing.StandardScaler` |
 | 17 | `sklearn.cross_decomposition.PLSRegression`, `sklearn.linear_model.LinearRegression` |
-| 18 | `sklearn.linear_model` (Ridge, Lasso, ElasticNet), `sklearn.model_selection` |
+| 18 | `sklearn.model_selection` (`KFold`, `LeaveOneGroupOut`, `cross_val_predict`) |
 
 ## Commits
 

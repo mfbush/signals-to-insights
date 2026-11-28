@@ -23,6 +23,10 @@ sessions/S14-model-selection/data/Dataset_PurpleAirSmoke_Barkjohn_1_18_23/
 sessions/S17-calibration/data/*.zip
 sessions/S17-calibration/data/diesel_*.csv
 
+# Session 18: the tablet spectra each student downloads with data/fetch_tablets.py (available for public use, no licence named)
+sessions/S18-predictive-models/data/*.zip
+sessions/S18-predictive-models/data/tablets.csv
+
 # A student's own Claude Code files (the practice ladder in ai-practices.md), kept out of the course repository
 CLAUDE.local.md
 .claude/skills/
