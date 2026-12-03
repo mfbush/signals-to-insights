@@ -30,7 +30,7 @@ Here p is the prevalence, F is the fraction of in-specification tablets the wind
 
 Session 17's model returns: a partial least squares (PLS) regression of content on the spectrum, with the root-mean-square error (RMSE) as its error, here in % of label. The **standard normal variate (SNV)** is new. It subtracts from each spectrum its own mean and divides by its own standard deviation, which removes most of the level and scale that a tablet's thickness and scattering add.
 
-The **training error** is the RMSE on the samples the model was fitted to. It falls with every latent variable added, because a larger model follows more of those samples' noise, so it cannot choose a model's size. Session 17 chose the size on a validation set, and its notes called the error measured on those samples slightly optimistic. An error describes future samples only when it comes from samples the model was not fitted to.
+The **training error** is the RMSE on the samples the model was fitted to. It falls with every latent variable added, because a larger model follows more of those samples' noise, so it cannot choose a model's size. Session 17 used a validation set to choose the size, which makes the error on that set slightly optimistic, as its notes said. An error describes future samples only when it comes from samples the model was not fitted to.
 
 ## 3. Cross-validation
 
@@ -40,7 +40,7 @@ The cross-validated error turns upward where added latent variables begin to fit
 
 ## 4. Folds that hold out whole groups
 
-A cross-validated error describes new samples only as far as the held-out samples are new to the model. Measurements often come in groups that share something a model can learn: tablets of one batch share a blend and a pressing, and replicate injections share a vial. With random folds, most of a held-out tablet's batch-mates stay in the training set. To describe a tablet from a batch the model has not seen, put every tablet of a batch into the same fold.
+A cross-validated error describes new samples only if the held-out samples differ from the training set as much as new samples will. Measurements often come in groups that share something a model can learn: tablets of one batch share a blend and a pressing, and replicate injections share a vial. With random folds, most of a held-out tablet's batch-mates stay in the training set. To describe a tablet from a new batch, put every tablet of a batch into the same fold.
 
 ![Three grids, each 31 rows by 10 columns, one row per batch and one square per tablet, grouped by production scale. Filled squares mark held-out tablets: 31 scattered over many rows, one whole row, and the seven full-scale rows.](figures/folds.png)
 
@@ -50,7 +50,7 @@ Check the folds before you read the error. For each fold, list the groups it hol
 
 ## 5. Beyond the batch: scale, instrument, and range
 
-A batch the model has not seen was still made as the others were, and a larger held-out group asks a harder question. Today's tablets were made at three production scales. Full scale held out is the inspector's case, a model built in development that meets production. Pilot scale held out is a film coating the model never saw. Laboratory scale held out is mostly a content range the model never saw: those batches were made off the label content on purpose, at 85 to 115% of it, to widen the calibration, and a model fitted without them must extrapolate.
+A new batch was still made as the others were, and a larger held-out group asks a harder question. Today's tablets were made at three production scales. Full scale held out is the inspector's case, a model built in development that meets production. Pilot scale held out is a film coating absent from the training set. Laboratory scale held out is mostly a content range outside the training set: those batches were made off the label content on purpose, at 85 to 115% of it, to widen the calibration, and a model fitted without them must extrapolate.
 
 A second instrument is the next group out: on the tablets of the [2002 International Diffuse Reflectance Conference shootout](https://doi.org/10.1255/nirn.735), measured on two spectrometers of one make, a PLS model we fitted to the first instrument's spectra rejects 2 to 5 of 319 in-specification test tablets on that instrument and 12 to 34 on the second, over 4 to 8 latent variables.
 
